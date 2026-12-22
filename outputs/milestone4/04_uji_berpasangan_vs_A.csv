@@ -1,0 +1,6 @@
+Eksperimen,Pendekatan,Selisih RMSE vs A,Std selisih,Selisih (%),Fold membaik (dari 25),t terkoreksi,p,Kesimpulan
+B1,Spline + Ridge,0.0036,0.0024,0.1783,0,2.8333,0.0092,Memburuk (signifikan)
+B2,Fitur diskret sebagai kategori + Ridge,0.0035,0.0024,0.1715,0,2.6814,0.013,Memburuk (signifikan)
+B3,HistGradientBoosting (tuned),0.0654,0.0149,3.2087,0,8.15,0.0,Memburuk (signifikan)
+B4,SVR RBF (tuned),0.016,0.0068,0.7847,0,4.3967,0.0002,Memburuk (signifikan)
+C,Stacking LR + HGB,0.0002,0.0012,0.0095,17,0.2953,0.7703,Memburuk (tidak signifikan)

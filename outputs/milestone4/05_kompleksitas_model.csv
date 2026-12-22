@@ -1,0 +1,7 @@
+Eksperimen,Pendekatan,Kolom input model,Ukuran model,Satuan,Parameter terpilih,Waktu latih seluruh data latih (detik)
+A,Linear Regression (5 fitur asli),5,6,koefisien + intercept,-,0.0132
+B1,Spline + Ridge,21,22,koefisien + intercept,"{'model__alpha': 0.1, 'prep__spl__spline__n_knots': 3}",0.6718
+B2,Fitur diskret sebagai kategori + Ridge,27,28,koefisien + intercept,{'model__alpha': 0.1},0.2611
+B3,HistGradientBoosting (tuned),5,300,pohon (maks 7 daun),"{'model__learning_rate': 0.05, 'model__max_leaf_nodes': 7}",6.5491
+B4,SVR RBF (tuned),5,4923,support vector,"{'model__C': 100, 'model__gamma': 0.05}",17.7746
+C,Stacking LR + HGB,5,300,pohon HGB + 6 koefisien LR + 3 koefisien meta,-,1.8218

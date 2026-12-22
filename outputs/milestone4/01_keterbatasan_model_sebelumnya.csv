@@ -1,0 +1,5 @@
+Keterbatasan,Bukti,Kebutuhan pengembangan
+Galat sudah dekat batas noise,RMSE M3 = 2.0370; perkiraan std noise = 2.1393,Ruang perbaikan kecil; model lanjutan mungkin tidak memberi peningkatan berarti
+Asumsi hubungan lurus dan aditif,Setiap fitur hanya punya satu koefisien,Pola melengkung kecil (misalnya efek jam tidur) tidak dapat ditangkap
+Model non-linear belum di-tuning,Gradient Boosting M3 = 2.1139 dengan parameter default,Belum diketahui apakah model non-linear yang di-tuning dapat menyamai atau melampaui model linear
+Belum ada analisis kesalahan per kelompok,Hanya RMSE keseluruhan yang dilaporkan,Kelompok mahasiswa yang selalu meleset belum teridentifikasi

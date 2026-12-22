@@ -29,6 +29,7 @@ Proyek regresi dengan classical machine learning untuk memprediksi **Performance
 Prediksi_Performance_Index_Mahasiswa/
 ├── main.ipynb                         # Milestone 1 (UTS): seluruh eksperimen (bagian 0–13)
 ├── milestone3_feature_engineering.ipynb  # Milestone 3: feature analysis, engineering, selection
+├── milestone4_advanced_model.ipynb       # Milestone 4: model dan representasi lanjutan
 ├── Student_Performance.csv    # dataset
 ├── requirements.txt
 ├── README.md
@@ -37,7 +38,8 @@ Prediksi_Performance_Index_Mahasiswa/
     ├── tabel_hasil_eksperimen.csv
     ├── log_eksperimen.csv
     ├── ... (CSV ringkasan lainnya)
-    └── milestone3/            # hasil Milestone 3 (tabel 01–11 + 6 grafik)
+    ├── milestone3/            # hasil Milestone 3 (tabel 01–11 + 6 grafik)
+    └── milestone4/            # hasil Milestone 4 (tabel 01–09 + 3 grafik)
 ```
 
 ## Cara menjalankan
@@ -49,7 +51,7 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Waktu eksekusi sekitar 30 detik untuk `main.ipynb` dan sekitar 4 menit untuk notebook Milestone 3. Seluruh hasil memakai `random_state = 42`, sehingga angka akan sama setiap kali dijalankan dengan versi library yang sama (lihat `outputs/versi_lingkungan.txt`).
+Waktu eksekusi sekitar 30 detik untuk `main.ipynb` dan sekitar 4 menit untuk notebook Milestone 3, dan sekitar 10–15 menit untuk notebook Milestone 4. Notebook Milestone 3 dan 4 membaca beberapa file hasil milestone sebelumnya di `outputs/`, jadi folder `outputs/` jangan dihapus. Seluruh hasil memakai `random_state = 42`, sehingga angka akan sama setiap kali dijalankan dengan versi library yang sama (lihat `outputs/versi_lingkungan.txt`).
 
 ## Pemetaan laporan ke kode dan artefak
 
@@ -124,3 +126,48 @@ Keputusan: fitur asli (A) + Linear Regression dibawa ke tahap berikutnya.
 | 7–8. Desain & eksperimen perbandingan | M3-5, M3-5b | `08_hasil_eksperimen_ABCD.csv`, `08b_rmse_per_fold.csv`, `09_uji_berpasangan_vs_A.csv`, `figures/05`–`06` |
 | 9–10. Hasil & keputusan | M3-6 | `10_set_fitur_terbaik_per_model.csv` |
 | Catatan eksperimen | M3-6 | `11_log_eksperimen_m3.csv`, `versi_lingkungan.txt` |
+
+# Milestone 4 – Advanced Model Development
+
+Notebook: `milestone4_advanced_model.ipynb` · Hasil: `outputs/milestone4/`
+
+Membandingkan model terbaik sebelumnya dengan model dan representasi data baru, memakai data latih, pembagian fold, dan metrik yang sama dengan Milestone 3. Data uji **belum dipakai** dan disimpan untuk evaluasi final di P12.
+
+## Desain eksperimen
+
+| ID | Pendekatan | Jenis |
+|---|---|---|
+| A | Linear Regression, 5 fitur asli | Model terbaik sebelumnya (baseline) |
+| B1 | Spline kubik + Ridge | Representasi baru |
+| B2 | Fitur diskret sebagai kategori (one-hot) + Ridge | Representasi baru |
+| B3 | HistGradientBoosting (tuned) | Model lanjutan |
+| B4 | SVR kernel RBF (tuned) | Model lanjutan |
+| C | Stacking Linear Regression + HistGradientBoosting | Kombinasi model |
+
+- Validasi: nested CV, dengan luar RepeatedKFold 5×5 (fold sama dengan Milestone 3) dan dalam GridSearchCV 3-fold untuk tuning
+- Metrik: RMSE (utama), MAE, R²; konsistensi dengan uji berpasangan *corrected resampled t-test*; kompleksitas dengan jumlah kolom, ukuran model, dan waktu latih
+
+## Hasil utama (RMSE validasi silang)
+
+| ID | Pendekatan | RMSE | Selisih vs A | Fold lebih baik dari A |
+|---|---|---|---|---|
+| **A** | **Linear Regression, 5 fitur asli** | **2,0370** | – | – |
+| C | Stacking LR + HGB | 2,0372 | +0,0002 (p = 0,77) | 17/25 |
+| B2 | Fitur diskret sebagai kategori + Ridge | 2,0405 | +0,0035 | 0/25 |
+| B1 | Spline + Ridge | 2,0406 | +0,0036 | 0/25 |
+| B4 | SVR RBF (tuned) | 2,0530 | +0,0160 | 0/25 |
+| B3 | HistGradientBoosting (tuned) | 2,1024 | +0,0654 | 0/25 |
+
+Rekomendasi untuk P12: Linear Regression dengan 5 fitur asli sebagai model final, dengan stacking (C) sebagai pembanding.
+
+## Pemetaan laporan Milestone 4 ke notebook dan artefak
+
+| Bagian laporan | Bagian notebook | Artefak di `outputs/milestone4/` |
+|---|---|---|
+| 1–2. Keterbatasan & kebutuhan pengembangan | M4-1 | `01_keterbatasan_model_sebelumnya.csv` |
+| 3. Dokumentasi model dan representasi | M4-2 | – |
+| 4–5. Desain & hasil perbandingan | M4-3, M4-4 | `02_hasil_eksperimen.csv`, `02b_rmse_per_fold.csv`, `03_parameter_terpilih.csv`, `04_uji_berpasangan_vs_A.csv`, `figures/01`–`02` |
+| 6. Konsistensi & kompleksitas | M4-4, M4-5 | `04_uji_berpasangan_vs_A.csv`, `05_kompleksitas_model.csv`, `05b_bobot_stacking.csv` |
+| 7. Residual per kelompok | M4-6 | `06_residual_per_previous_scores.csv`, `07_residual_per_hours_studied.csv`, `figures/03_residual_per_kelompok.png` |
+| 8–10. Analisis & rekomendasi P12 | M4-7 | `08_tabel_perbandingan_akhir.csv` |
+| Catatan eksperimen | M4-7 | `09_log_eksperimen_m4.csv`, `versi_lingkungan.txt` |

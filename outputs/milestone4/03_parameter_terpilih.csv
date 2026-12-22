@@ -1,0 +1,8 @@
+Eksperimen,Parameter,Dipilih di (dari 25 fold)
+B1,"{'model__alpha': 0.1, 'prep__spl__spline__n_knots': 3}",23
+B1,"{'model__alpha': 0.1, 'prep__spl__spline__n_knots': 5}",2
+B2,{'model__alpha': 0.1},24
+B2,{'model__alpha': 1.0},1
+B3,"{'model__learning_rate': 0.05, 'model__max_leaf_nodes': 7}",22
+B3,"{'model__learning_rate': 0.1, 'model__max_leaf_nodes': 7}",3
+B4,"{'model__C': 100, 'model__gamma': 0.05}",25
