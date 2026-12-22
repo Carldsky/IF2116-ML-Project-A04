@@ -1,0 +1,18 @@
+{
+  "validasi": "RepeatedKFold 5x5",
+  "random_state": 42,
+  "data_latih": 7898,
+  "metrik": [
+    "RMSE",
+    "MAE",
+    "R2"
+  ],
+  "model": {
+    "T1": "Ridge (tuned)",
+    "T2": "KNN (tuned)",
+    "T3": "Decision Tree (tuned)",
+    "T4": "Random Forest (tuned)",
+    "T5": "HistGradientBoosting (tuned)",
+    "T6": "SVR RBF (tuned)"
+  }
+}

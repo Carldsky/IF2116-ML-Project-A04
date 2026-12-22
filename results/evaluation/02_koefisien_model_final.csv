@@ -1,0 +1,7 @@
+Fitur,Koefisien,"CI 2,5%","CI 97,5%",Rentang nilai,Kenaikan RMSE jika diacak,Efek rentang penuh
+Intercept,-33.9813,-34.2621,-33.7005,,,
+Hours Studied,2.851,2.8336,2.8684,8.0,8.5776,22.8082
+Previous Scores,1.0184,1.0158,1.021,59.0,23.0732,60.0874
+Sleep Hours,0.4721,0.4456,0.4985,5.0,0.3084,2.3604
+Sample Question Papers Practiced,0.1887,0.173,0.2044,9.0,0.1539,1.6983
+Extracurricular Activities,0.5738,0.4839,0.6637,1.0,0.057,0.5738

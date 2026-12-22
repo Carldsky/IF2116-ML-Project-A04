@@ -1,0 +1,21 @@
+{
+  "project_id": "A04",
+  "random_state": 42,
+  "split": {"latih": 0.8, "uji": 0.2, "duplikat_dihapus_sebelum_split": true},
+  "validasi_luar": {"skema": "RepeatedKFold", "n_splits": 5, "n_repeats": 5},
+  "validasi_dalam_tuning": {"skema": "KFold", "n_splits": 3, "shuffle": true},
+  "metrik_utama": "RMSE",
+  "metrik_pendukung": ["MAE", "R2"],
+  "uji_statistik": {"nama": "corrected resampled t-test", "alpha": 0.05, "pembanding": "E03 Linear Regression"},
+  "aturan_pemilihan": "RMSE validasi terendah; jika tidak berbeda signifikan, pilih model paling sederhana",
+  "grid": {
+    "T1 Ridge": {"alpha": [0.01, 0.1, 1, 10, 100]},
+    "T2 KNN": {"n_neighbors": [5, 10, 20, 40], "weights": ["uniform", "distance"]},
+    "T3 Decision Tree": {"max_depth": [6, 8, 10, 12], "min_samples_leaf": [1, 5, 10, 20]},
+    "T4 Random Forest": {"min_samples_leaf": [1, 5, 10], "max_features": [0.6, 1.0], "n_estimators": 100},
+    "T5 HistGradientBoosting": {"learning_rate": [0.05, 0.1], "max_leaf_nodes": [7, 15, 31], "max_iter": 300},
+    "T6 SVR RBF": {"C": [10, 100], "gamma": ["scale", 0.05], "epsilon": 1.0},
+    "L1 Spline + Ridge": {"n_knots": [3, 4, 5], "alpha": [0.1, 1, 10]},
+    "L2 Kategori + Ridge": {"alpha": [0.1, 1, 10]}
+  }
+}

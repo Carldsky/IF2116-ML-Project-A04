@@ -1,0 +1,4 @@
+{
+  "validasi": "nested CV: luar RepeatedKFold 5x5, dalam KFold 3",
+  "random_state": 42
+}

@@ -1,0 +1,15 @@
+Set,Fitur,|r| target,Dipertahankan
+Asli (C),Hours Studied,0.3768,True
+Asli (C),Previous Scores,0.9153,True
+Asli (C),Sleep Hours,0.0476,False
+Asli (C),Sample Question Papers Practiced,0.0318,False
+Asli (C),Extracurricular Activities_Yes,0.023,False
+Turunan (D),Hours Studied,0.3768,True
+Turunan (D),Previous Scores,0.9153,True
+Turunan (D),Sleep Hours,0.0476,False
+Turunan (D),Sample Question Papers Practiced,0.0318,False
+Turunan (D),Hours_x_PrevScores,0.722,True
+Turunan (D),Papers_per_Hour,0.2138,True
+Turunan (D),Hours_Squared,0.3642,False
+Turunan (D),PrevScores_Squared,0.9098,False
+Turunan (D),Extracurricular Activities_Yes,0.023,False

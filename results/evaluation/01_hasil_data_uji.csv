@@ -1,0 +1,4 @@
+ID,Model,MAE,RMSE,R2,"RMSE 2,5%","RMSE 97,5%","MAE 2,5%","MAE 97,5%"
+E01,Dummy (rata-rata),16.2526,19.301,-0.001,18.8522,19.7599,15.7963,16.7125
+E02,"Linear Regression, hanya Previous Scores",6.7087,7.8173,0.8358,7.6379,7.9821,6.5262,6.8862
+FINAL,Linear Regression (final),1.647,2.0751,0.9884,2.0103,2.1416,1.591,1.7027

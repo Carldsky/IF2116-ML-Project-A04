@@ -1,0 +1,14 @@
+{
+  "set_fitur": {
+    "A": "5 fitur asli",
+    "B": "A + 4 fitur turunan",
+    "C": "A + seleksi korelasi",
+    "D": "B + seleksi korelasi"
+  },
+  "seleksi": {
+    "redundancy": 0.9,
+    "relevance": 0.05
+  },
+  "validasi": "RepeatedKFold 5x5",
+  "random_state": 42
+}

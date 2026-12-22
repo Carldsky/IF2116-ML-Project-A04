@@ -1,0 +1,18 @@
+{
+  "validasi": "RepeatedKFold 5x5",
+  "random_state": 42,
+  "data_latih": 7898,
+  "metrik": [
+    "RMSE",
+    "MAE",
+    "R2"
+  ],
+  "model": {
+    "E03": "Linear Regression",
+    "E04": "Ridge",
+    "E05": "KNN",
+    "E06": "Decision Tree",
+    "E07": "Random Forest",
+    "E08": "Gradient Boosting"
+  }
+}

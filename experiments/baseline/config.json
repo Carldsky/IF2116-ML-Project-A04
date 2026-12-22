@@ -1,0 +1,14 @@
+{
+  "validasi": "RepeatedKFold 5x5",
+  "random_state": 42,
+  "data_latih": 7898,
+  "metrik": [
+    "RMSE",
+    "MAE",
+    "R2"
+  ],
+  "model": {
+    "E01": "Dummy (rata-rata)",
+    "E02": "Linear Regression, hanya Previous Scores"
+  }
+}

@@ -1,0 +1,5 @@
+ID,Model,Parameter,Dipilih (dari 25 fold)
+L1,Spline + Ridge,"{""alpha"": 0.1, ""n_knots"": 3}",23
+L1,Spline + Ridge,"{""alpha"": 0.1, ""n_knots"": 5}",2
+L2,Fitur diskret sebagai kategori + Ridge,"{""alpha"": 0.1}",24
+L2,Fitur diskret sebagai kategori + Ridge,"{""alpha"": 1.0}",1

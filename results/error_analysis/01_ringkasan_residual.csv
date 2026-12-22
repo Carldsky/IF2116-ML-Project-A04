@@ -1,0 +1,11 @@
+Ukuran,Nilai
+Rata-rata residual,0.0609
+Simpangan baku residual,2.0747
+Persen |residual| <= 2,67.1392
+Persen |residual| <= 4,94.3797
+|residual| terbesar,7.6098
+Skewness,0.0058
+Kurtosis (excess),0.0648
+Korelasi |residual| dengan prediksi,-0.0357
+Prediksi minimum pada rentang fitur,11.4952
+Prediksi maksimum pada rentang fitur,99.0233

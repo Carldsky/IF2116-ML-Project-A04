@@ -1,0 +1,4 @@
+ID,Model,CV RMSE,CV RMSE std,CV MAE,CV R2,Train RMSE,Waktu latih (detik/fold)
+L1,Spline + Ridge,2.0406,0.0422,1.6208,0.9887,2.0346,0.4824
+L2,Fitur diskret sebagai kategori + Ridge,2.0405,0.0419,1.6208,0.9887,2.0329,0.2181
+L3,Stacking LR + HistGB,2.0372,0.0417,1.6188,0.9887,2.0489,0.967

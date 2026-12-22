@@ -1,0 +1,16 @@
+Model,Perbandingan,Selisih RMSE,Fold lebih baik,t,p
+Linear Regression,B vs A,0.0012,0,2.7079,0.0123
+Linear Regression,C vs A,0.1728,0,4.2207,0.0003
+Linear Regression,D vs A,0.1403,0,3.527,0.0017
+Ridge,B vs A,0.0013,1,2.4764,0.0207
+Ridge,C vs A,0.1728,0,4.2204,0.0003
+Ridge,D vs A,0.1403,0,3.5335,0.0017
+KNN,B vs A,-0.2795,25,-15.8731,0.0
+KNN,C vs A,-0.6232,25,-21.1796,0.0
+KNN,D vs A,-0.5147,25,-8.7858,0.0
+Random Forest,B vs A,-0.0217,25,-5.6076,0.0
+Random Forest,C vs A,0.0656,1,2.6216,0.015
+Random Forest,D vs A,0.1329,2,2.157,0.0412
+Gradient Boosting,B vs A,0.0354,0,4.0975,0.0004
+Gradient Boosting,C vs A,0.1493,0,4.0623,0.0005
+Gradient Boosting,D vs A,0.1283,0,3.36,0.0026

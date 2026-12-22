@@ -1,0 +1,10 @@
+Pemeriksaan,Hasil
+Jumlah baris awal,10000
+Missing value,0
+Duplikat persis,127
+Jumlah baris setelah pembersihan,9873
+Nilai di luar rentang wajar,0
+"Baris berfitur identik, target berbeda",1312
+Duplikat pada simulasi (rata-rata),113
+"Duplikat pada simulasi (2,5%)",95
+"Duplikat pada simulasi (97,5%)",136
