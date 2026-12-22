@@ -1,0 +1,16 @@
+Model,Hyperparameter,Pengaruh
+KNN,weights,0.5782
+KNN,p,0.2359
+KNN,n_neighbors,0.1859
+Random Forest,max_features,0.7934
+Random Forest,min_samples_leaf,0.1864
+Random Forest,max_depth,0.0183
+Random Forest,n_estimators,0.002
+HistGradientBoosting,max_iter,0.6043
+HistGradientBoosting,learning_rate,0.1866
+HistGradientBoosting,min_samples_leaf,0.1309
+HistGradientBoosting,max_leaf_nodes,0.0718
+HistGradientBoosting,l2_regularization,0.0064
+SVR (RBF),gamma,0.7431
+SVR (RBF),C,0.2135
+SVR (RBF),epsilon,0.0434

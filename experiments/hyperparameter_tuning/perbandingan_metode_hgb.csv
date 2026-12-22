@@ -1,0 +1,4 @@
+Metode,Trial,RMSE terbaik,Trial ke,Median 10 trial terakhir
+Grid Search,27,2.1067,6,2.1798
+Random Search,30,2.1014,12,2.1289
+Optuna (TPE),30,2.0968,27,2.1366

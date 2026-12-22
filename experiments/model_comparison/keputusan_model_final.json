@@ -1,0 +1,19 @@
+{
+  "model_final": "Linear Regression",
+  "id": "E03",
+  "fitur": [
+    "Hours Studied",
+    "Previous Scores",
+    "Sleep Hours",
+    "Sample Question Papers Practiced",
+    "Extracurricular Activities"
+  ],
+  "aturan": "RMSE validasi terendah; jika tidak berbeda signifikan (corrected resampled t-test, alpha 0.05), pilih model paling sederhana",
+  "setara_secara_statistik": [
+    "Ridge",
+    "Linear Regression",
+    "Ridge (tuned)",
+    "Stacking LR + HistGB",
+    "SVR (RBF) (tuned)"
+  ]
+}

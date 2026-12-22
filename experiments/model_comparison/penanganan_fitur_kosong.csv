@@ -1,0 +1,9 @@
+Fitur kosong,Cara,RMSE semua baris,RMSE baris yang kosong
+Previous Scores,Lengkap (acuan),2.037,2.0013
+Previous Scores,Median,5.9107,17.916
+Previous Scores,Imputasi berbasis fitur lain,5.9125,17.922
+Previous Scores,Model cadangan tanpa fitur itu,5.9176,17.9393
+Hours Studied,Lengkap (acuan),2.037,2.0013
+Hours Studied,Median,3.0505,7.5544
+Hours Studied,Imputasi berbasis fitur lain,3.0511,7.5569
+Hours Studied,Model cadangan tanpa fitur itu,3.0525,7.5628

@@ -1,0 +1,5 @@
+Model,RMSE,MAE,Bias,P95 |residual|,|residual| maks,% > 4 poin
+Linear Regression,2.0377,1.6185,-0.0002,4.0128,8.7289,5.1026
+HistGradientBoosting,2.1036,1.6693,-0.008,4.1275,9.1728,5.761
+Random Forest,2.3488,1.8739,0.0073,4.6207,9.4462,8.7997
+KNN,3.0071,2.378,0.0147,6.0,11.7,17.2449

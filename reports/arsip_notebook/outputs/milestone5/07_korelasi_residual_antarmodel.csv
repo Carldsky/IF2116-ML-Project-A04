@@ -1,0 +1,5 @@
+,Linear Regression,HistGradientBoosting,Random Forest,KNN
+Linear Regression,1.0,0.9729,0.8796,0.6931
+HistGradientBoosting,0.9729,1.0,0.8872,0.6871
+Random Forest,0.8796,0.8872,1.0,0.6321
+KNN,0.6931,0.6871,0.6321,1.0

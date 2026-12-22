@@ -1,0 +1,21 @@
+{
+  "project_id": "A04",
+  "random_state": 42,
+  "data_latih": 7898,
+  "data_uji_dipakai": false,
+  "model": {
+    "Linear Regression": "LinearRegression()",
+    "HistGradientBoosting": "HistGradientBoostingRegressor(learning_rate=0.05, max_iter=300,\n                              max_leaf_nodes=7, random_state=42)",
+    "Random Forest": "RandomForestRegressor(n_estimators=200, n_jobs=1, random_state=42)",
+    "KNN": "KNeighborsRegressor(n_neighbors=10)"
+  },
+  "prediksi_diagnosis": "out-of-fold, KFold 5 (shuffle, random_state 42)",
+  "versi": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}

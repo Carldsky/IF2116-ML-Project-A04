@@ -1,6 +1,5 @@
 Model,Sebelum tuning,Setelah tuning,Perubahan (%)
 Ridge,2.037,2.037,0.0005
-KNN,3.003,2.8472,-5.1875
-Decision Tree,2.5327,2.4442,-3.4931
-Random Forest,2.3511,2.1967,-6.5653
-Gradient Boosting,2.1139,2.1024,-0.5453
+KNN,3.003,2.8425,-5.3456
+Random Forest,2.3511,2.1864,-7.0066
+Gradient Boosting,2.1139,2.0964,-0.8287

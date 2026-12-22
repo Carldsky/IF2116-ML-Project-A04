@@ -1,0 +1,48 @@
+{
+  "Ridge": {
+    "id": "T1",
+    "metode": "Grid Search",
+    "parameter": {
+      "alpha": 0.04520353656360243
+    }
+  },
+  "KNN": {
+    "id": "T2",
+    "metode": "Grid Search",
+    "parameter": {
+      "n_neighbors": 15,
+      "weights": "distance",
+      "p": 2
+    }
+  },
+  "Random Forest": {
+    "id": "T3",
+    "metode": "Random Search",
+    "parameter": {
+      "n_estimators": 300,
+      "max_depth": 12,
+      "min_samples_leaf": 4,
+      "max_features": 0.6755493351795203
+    }
+  },
+  "HistGradientBoosting": {
+    "id": "T4",
+    "metode": "Optuna (TPE)",
+    "parameter": {
+      "learning_rate": 0.24655279128798055,
+      "max_leaf_nodes": 3,
+      "max_iter": 536,
+      "min_samples_leaf": 40,
+      "l2_regularization": 0.011369399252442399
+    }
+  },
+  "SVR (RBF)": {
+    "id": "T5",
+    "metode": "Optuna (TPE)",
+    "parameter": {
+      "C": 126.23354763741703,
+      "gamma": 0.0011693144209532528,
+      "epsilon": 0.5160281487516334
+    }
+  }
+}

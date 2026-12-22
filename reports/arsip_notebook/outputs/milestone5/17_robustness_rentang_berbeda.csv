@@ -1,0 +1,13 @@
+Skenario,Data latih,Data yang diuji,Model,RMSE di luar rentang,Bias,RMSE normal di segmen
+Previous Scores ≥ 85 disembunyikan,5917,1981,Linear Regression,2.0728,-0.0714,2.0728
+Previous Scores ≥ 85 disembunyikan,5917,1981,HistGradientBoosting,9.2551,7.8555,2.1466
+Previous Scores ≥ 85 disembunyikan,5917,1981,Random Forest,9.4247,7.9909,2.4015
+Previous Scores ≥ 85 disembunyikan,5917,1981,KNN,10.5661,9.5072,3.3058
+Hours Studied ≥ 8 disembunyikan,6153,1745,Linear Regression,2.0488,0.0185,2.0505
+Hours Studied ≥ 8 disembunyikan,6153,1745,HistGradientBoosting,4.9799,4.2605,2.1161
+Hours Studied ≥ 8 disembunyikan,6153,1745,Random Forest,5.0679,4.2373,2.3705
+Hours Studied ≥ 8 disembunyikan,6153,1745,KNN,5.5626,4.3938,3.2232
+Performance Index > 80 disembunyikan,7066,832,Linear Regression,2.102,0.8109,2.0133
+Performance Index > 80 disembunyikan,7066,832,HistGradientBoosting,7.6535,6.7823,2.0751
+Performance Index > 80 disembunyikan,7066,832,Random Forest,8.7928,7.6776,2.3756
+Performance Index > 80 disembunyikan,7066,832,KNN,10.3531,9.6091,3.8869

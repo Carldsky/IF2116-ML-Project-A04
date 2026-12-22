@@ -1,0 +1,10 @@
+Skenario,Linear Regression,HistGradientBoosting,Random Forest,KNN,Kenaikan LR (%)
+Kondisi normal,2.0372,2.102,2.3511,2.9953,0.0
+Jam belajar meleset ±1 jam,3.3645,3.4016,3.5569,3.93,65.15
+Jam belajar meleset ±2 jam,5.4852,5.4937,5.623,5.7511,169.248
+Nilai sebelumnya meleset ±2 poin,2.8497,2.8899,3.0758,3.5176,39.8807
+Nilai sebelumnya meleset ±5 poin,5.3283,5.364,5.4501,5.4527,161.5481
+Jam tidur meleset ±2 jam,2.1851,2.2389,2.4475,3.1003,7.2605
+Latihan soal meleset ±3,2.0926,2.152,2.3903,3.0197,2.717
+Jam belajar kosong 10%,3.1501,3.1938,3.3523,3.8391,54.6254
+Nilai sebelumnya kosong 10%,5.9048,5.9238,6.0137,6.2828,189.8473

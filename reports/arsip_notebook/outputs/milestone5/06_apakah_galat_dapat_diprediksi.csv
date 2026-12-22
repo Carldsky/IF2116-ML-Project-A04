@@ -1,0 +1,5 @@
+Yang diprediksi,Model,R2 validasi,Std
+|residual|,HistGradientBoosting,-0.0167,0.0048
+|residual|,Random Forest (daun min. 50),-0.0083,0.0039
+Residual,HistGradientBoosting,-0.0203,0.0073
+Residual,Random Forest (daun min. 50),-0.0099,0.0055

@@ -1,18 +1,17 @@
 ID,Model,CV RMSE,CV RMSE std,CV MAE,CV R2,Train RMSE,Waktu latih (detik/fold),Sumber,Selisih RMSE,Fold lebih baik,t,p
 E04,Ridge,2.037,0.0418,1.6184,0.9887,2.0356,0.0106,candidate_models,0.0,13.0,0.0452,0.9643
 E03,Linear Regression,2.037,0.0418,1.6184,0.9887,2.0356,0.0129,candidate_models,,,,
-T1,Ridge (tuned),2.037,0.0418,1.6184,0.9887,2.0356,0.218,hyperparameter_tuning,-0.0,8.0,-0.295,0.7705
+T1,Ridge (tuned),2.037,0.0418,1.6184,0.9887,2.0356,0.0119,hyperparameter_tuning,-0.0,12.0,-0.0395,0.9688
 L3,Stacking LR + HistGB,2.0372,0.0417,1.6188,0.9887,2.0489,0.967,feature_experiments/representasi_lanjutan,0.0002,17.0,0.2953,0.7703
+T5,SVR (RBF) (tuned),2.0388,0.0413,1.62,0.9887,2.0354,0.8556,hyperparameter_tuning,0.0018,4.0,1.6911,0.1038
 L2,Fitur diskret sebagai kategori + Ridge,2.0405,0.0419,1.6208,0.9887,2.0329,0.2181,feature_experiments/representasi_lanjutan,0.0035,0.0,2.6814,0.0131
 L1,Spline + Ridge,2.0406,0.0422,1.6208,0.9887,2.0346,0.4824,feature_experiments/representasi_lanjutan,0.0036,0.0,2.8333,0.0092
-T6,SVR RBF (tuned),2.053,0.0397,1.6319,0.9885,2.0241,9.6054,hyperparameter_tuning,0.016,0.0,4.3967,0.0002
-T5,HistGradientBoosting (tuned),2.1024,0.0406,1.6707,0.988,1.9933,3.699,hyperparameter_tuning,0.0654,0.0,8.1499,0.0
+T4,HistGradientBoosting (tuned),2.0964,0.0407,1.6671,0.988,2.0319,0.1364,hyperparameter_tuning,0.0594,0.0,8.5871,0.0
 E08,Gradient Boosting,2.1139,0.04,1.68,0.9878,2.02,0.2251,candidate_models,0.0769,0.0,10.4469,0.0
-T4,Random Forest (tuned),2.1967,0.0414,1.7476,0.9869,1.8034,6.4488,hyperparameter_tuning,0.1597,0.0,16.5184,0.0
+T3,Random Forest (tuned),2.1864,0.0411,1.7389,0.987,1.7274,1.0389,hyperparameter_tuning,0.1494,0.0,18.556,0.0
 E07,Random Forest,2.3511,0.0378,1.8739,0.985,0.9411,1.3023,candidate_models,0.3141,0.0,28.4675,0.0
-T3,Decision Tree (tuned),2.4442,0.0549,1.9461,0.9837,1.9721,0.8137,hyperparameter_tuning,0.4072,0.0,20.7828,0.0
 E06,Decision Tree,2.5327,0.0425,2.0206,0.9825,2.2308,0.0146,candidate_models,0.4957,0.0,36.5551,0.0
-T2,KNN (tuned),2.8472,0.0606,2.2616,0.9779,0.4446,0.7957,hyperparameter_tuning,0.8102,0.0,23.8209,0.0
+T2,KNN (tuned),2.8425,0.0542,2.2632,0.978,0.4446,0.0149,hyperparameter_tuning,0.8055,0.0,27.0954,0.0
 E05,KNN,3.003,0.0511,2.3826,0.9755,2.7104,0.0124,candidate_models,0.9659,0.0,31.1345,0.0
 E02,"Linear Regression, hanya Previous Scores",7.7264,0.0796,6.5896,0.8376,7.7247,0.0035,baseline,5.6894,0.0,148.4996,0.0
 E01,Dummy (rata-rata),19.1872,0.2035,16.1891,-0.001,19.1842,0.0119,baseline,17.1502,0.0,151.1609,0.0

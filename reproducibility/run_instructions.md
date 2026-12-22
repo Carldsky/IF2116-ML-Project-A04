@@ -20,11 +20,11 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb
 | Notebook | Perkiraan waktu (2 core CPU) | Keluaran |
 |---|---|---|
 | 01–04 | kurang dari 1 menit | `results/tables`, `results/figures`, `data/processed`, `experiments/baseline` |
-| 05 | sekitar 30 detik | `experiments/candidate_models` |
-| 06 | sekitar 2 menit | `experiments/feature_experiments` |
-| 07 | sekitar 5 menit | `experiments/hyperparameter_tuning` |
-| 08 | beberapa detik | `experiments/model_comparison` |
-| 09 | sekitar 15 detik | `results/evaluation`, `results/error_analysis`, `models/` |
+| 05 | sekitar 1 menit | `experiments/candidate_models` |
+| 06 | sekitar 3 menit | `experiments/feature_experiments` |
+| 07 | sekitar 6–7 menit | `experiments/hyperparameter_tuning` |
+| 08 | sekitar 15 detik | `experiments/model_comparison` |
+| 09 | sekitar 20 detik | `results/evaluation`, `results/error_analysis`, `models/` |
 
 Notebook 07–09 membaca hasil notebook sebelumnya, jadi urutannya tidak boleh dibalik.
 
@@ -37,3 +37,6 @@ data = pd.DataFrame([{"Hours Studied": 7, "Previous Scores": 80, "Sleep Hours": 
                       "Sample Question Papers Practiced": 5, "Extracurricular Activities": "Yes"}])
 print(model.predict(data))   # sekitar 72,3
 ```
+
+Untuk memeriksa input sebelum prediksi, pakai `periksa_input` di `src/evaluation.py`. Fungsi ini menandai Previous Scores atau
+Hours Studied yang kosong dan nilai di luar rentang data latih.

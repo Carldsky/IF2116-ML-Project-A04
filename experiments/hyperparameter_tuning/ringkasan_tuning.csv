@@ -1,0 +1,6 @@
+ID,Model,Metode,Jumlah trial,Best CV RMSE,STD,RMSE latih,Median semua trial,RMSE terburuk,Trial ke,Parameter terbaik
+T1,Ridge,Grid Search,30,2.0375,0.0296,2.0356,2.0375,3.3207,9,"{""alpha"": 0.0452}"
+T2,KNN,Grid Search,30,2.8392,0.0556,0.4439,2.9954,3.3403,16,"{""n_neighbors"": 15, ""weights"": ""distance"", ""p"": 2}"
+T3,Random Forest,Random Search,30,2.1904,0.033,1.7283,2.3496,3.0969,3,"{""n_estimators"": 300, ""max_depth"": 12, ""min_samples_leaf"": 4, ""max_features"": 0.67555}"
+T4,HistGradientBoosting,Optuna (TPE),30,2.0968,0.0335,2.0307,2.1205,4.3152,27,"{""learning_rate"": 0.24655, ""max_leaf_nodes"": 3, ""max_iter"": 536, ""min_samples_leaf"": 40, ""l2_regularization"": 0.01137}"
+T5,SVR (RBF),Optuna (TPE),30,2.0396,0.03,2.0354,2.0445,2.2857,21,"{""C"": 126.23355, ""gamma"": 0.00117, ""epsilon"": 0.51603}"

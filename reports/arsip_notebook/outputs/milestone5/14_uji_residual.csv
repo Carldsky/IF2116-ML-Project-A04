@@ -1,0 +1,7 @@
+Model,Uji,R2 bantu,p
+Linear Regression,Kelengkungan residual,1.751e-05,0.9332
+Linear Regression,Sebaran residual (Breusch–Pagan),9.857e-08,0.9996
+Random Forest,Kelengkungan residual,0.0003525,0.2486
+Random Forest,Sebaran residual (Breusch–Pagan),0.0001225,0.6165
+KNN,Kelengkungan residual,0.07174,9.218e-124
+KNN,Sebaran residual (Breusch–Pagan),0.02829,2.993e-49

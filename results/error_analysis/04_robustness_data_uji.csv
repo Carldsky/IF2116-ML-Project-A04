@@ -1,0 +1,9 @@
+Kondisi,RMSE,Kenaikan (%)
+Kondisi normal,2.0751,0.0
+Latihan soal meleset ±3,2.1355,2.91
+Jam tidur meleset ±2 jam,2.2309,7.5095
+Nilai sebelumnya meleset ±2 poin,2.8953,39.5265
+Jam belajar meleset ±1 jam,3.3821,62.9873
+Jam belajar kosong 10%,3.1272,50.7046
+Nilai sebelumnya meleset ±5 poin,5.3338,157.0419
+Nilai sebelumnya kosong 10%,5.9751,187.9464

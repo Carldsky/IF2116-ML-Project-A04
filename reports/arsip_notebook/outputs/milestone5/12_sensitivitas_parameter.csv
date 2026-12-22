@@ -1,0 +1,24 @@
+Model,Nilai,RMSE latih,RMSE validasi
+Ridge (alpha),0.01,2.0356,2.0372
+Ridge (alpha),1.0,2.0356,2.0372
+Ridge (alpha),10.0,2.0358,2.0374
+Ridge (alpha),100.0,2.0575,2.059
+Ridge (alpha),1000.0,3.3183,3.3201
+Ridge (alpha),10000.0,11.891,11.8942
+KNN (k),2.0,2.1151,3.5655
+KNN (k),5.0,2.5167,3.0931
+KNN (k),10.0,2.7082,2.9953
+KNN (k),20.0,2.8204,2.97
+KNN (k),40.0,3.098,3.1872
+KNN (k),80.0,3.5506,3.5986
+Random Forest (daun min.),1.0,0.9501,2.3547
+Random Forest (daun min.),3.0,1.5724,2.24
+Random Forest (daun min.),5.0,1.7769,2.2153
+Random Forest (daun min.),10.0,1.9975,2.2492
+Random Forest (daun min.),30.0,2.3194,2.4424
+Random Forest (daun min.),100.0,2.9782,3.0532
+HistGradientBoosting (maks. daun),3.0,2.1396,2.1862
+HistGradientBoosting (maks. daun),7.0,1.9971,2.102
+HistGradientBoosting (maks. daun),15.0,1.9176,2.1118
+HistGradientBoosting (maks. daun),31.0,1.8086,2.1357
+HistGradientBoosting (maks. daun),63.0,1.6493,2.1905

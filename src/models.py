@@ -1,4 +1,6 @@
-"""Definisi semua model dan eksperimen."""
+"""Definisi semua model, search space, dan eksperimen."""
+import numpy as np
+from scipy import stats
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import (GradientBoostingRegressor, HistGradientBoostingRegressor,
@@ -69,22 +71,32 @@ def advanced():
                [("lr", LinearRegression()), ("hgb", hgb)], final_estimator=RidgeCV(), cv=5)))}
 
 
-def tuning():
-    """Model yang di-tuning dengan GridSearchCV 3-fold di dalam setiap fold latih (nested CV)."""
-    rs = RANDOM_STATE
-    return {
-        "T1": ("Ridge (tuned)", _tuned(_p(Ridge()), {"model__alpha": [0.01, 0.1, 1.0, 10.0, 100.0]})),
-        "T2": ("KNN (tuned)", _tuned(_p(KNeighborsRegressor()),
-               {"model__n_neighbors": [5, 10, 20, 40], "model__weights": ["uniform", "distance"]})),
-        "T3": ("Decision Tree (tuned)", _tuned(_p(DecisionTreeRegressor(random_state=rs)),
-               {"model__max_depth": [6, 8, 10, 12], "model__min_samples_leaf": [1, 5, 10, 20]})),
-        "T4": ("Random Forest (tuned)", _tuned(_p(RandomForestRegressor(n_estimators=100, random_state=rs)),
-               {"model__min_samples_leaf": [1, 5, 10], "model__max_features": [0.6, 1.0]})),
-        "T5": ("HistGradientBoosting (tuned)", _tuned(
-               _p(HistGradientBoostingRegressor(max_iter=300, random_state=rs)),
-               {"model__learning_rate": [0.05, 0.1], "model__max_leaf_nodes": [7, 15, 31]})),
-        "T6": ("SVR RBF (tuned)", _tuned(_p(SVR(kernel="rbf", epsilon=1.0)),
-               {"model__C": [10, 100], "model__gamma": ["scale", 0.05]}))}
+# ---------- Milestone 6: hyperparameter tuning ----------
+N_TRIAL = 30          # anggaran percobaan yang sama untuk setiap kandidat
+TUNING_CV = KFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+
+_HGB = lambda **k: HistGradientBoostingRegressor(random_state=RANDOM_STATE, early_stopping=False, **k)
+_RF = lambda **k: RandomForestRegressor(random_state=RANDOM_STATE, **k)
+
+SEARCH_SPACE = {
+    "T1": {"model": "Ridge", "metode": "Grid Search", "buat": lambda **k: Ridge(**k),
+           "ruang": {"alpha": np.logspace(-3, 3, 30).tolist()}},
+    "T2": {"model": "KNN", "metode": "Grid Search", "buat": lambda **k: KNeighborsRegressor(**k),
+           "ruang": {"n_neighbors": [5, 10, 15, 20, 30], "weights": ["uniform", "distance"], "p": [1, 2, 3]}},
+    "T3": {"model": "Random Forest", "metode": "Random Search", "buat": _RF,
+           "ruang": {"n_estimators": [100, 200, 300], "max_depth": [8, 10, 12, 15, 20, None],
+                     "min_samples_leaf": stats.randint(1, 21), "max_features": stats.uniform(0.4, 0.6)}},
+    "T4": {"model": "HistGradientBoosting", "metode": "Optuna (TPE)", "buat": _HGB,
+           "ruang": {"learning_rate": ("log", 0.01, 0.3), "max_leaf_nodes": ("int", 3, 31), "max_iter": ("int", 100, 600),
+                     "min_samples_leaf": ("int", 5, 100), "l2_regularization": ("log", 1e-3, 10.0)}},
+    "T5": {"model": "SVR (RBF)", "metode": "Optuna (TPE)", "buat": lambda **k: SVR(kernel="rbf", **k),
+           "ruang": {"C": ("log", 1.0, 300.0), "gamma": ("log", 1e-3, 0.5), "epsilon": ("float", 0.1, 2.0)}},
+}
+
+
+def tuned_pipeline(eid, params):
+    """Pipeline kandidat dengan parameter tertentu."""
+    return _p(SEARCH_SPACE[eid]["buat"](**params))
 
 
 def final_model():

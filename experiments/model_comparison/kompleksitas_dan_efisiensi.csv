@@ -1,0 +1,7 @@
+Model,Ukuran,Waktu latih (detik),Prediksi 1.000 baris (milidetik),Ukuran file (KB)
+Linear Regression,6 parameter,0.0124,4.3489,2.8857
+Ridge,6 parameter,0.0108,4.0799,2.8193
+KNN,menyimpan 7.898 baris,0.0144,11.6458,491.2783
+Random Forest,"300 pohon, 552.456 simpul",1.1774,52.2007,38944.0479
+HistGradientBoosting,"536 pohon, maks. 3 daun",0.1354,15.9902,226.2969
+SVR (RBF),6.241 support vector,1.1121,126.1407,320.2871

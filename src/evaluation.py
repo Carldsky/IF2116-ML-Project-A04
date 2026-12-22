@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
-from sklearn.model_selection import GridSearchCV, RepeatedKFold, cross_validate
+from sklearn.model_selection import GridSearchCV, ParameterGrid, ParameterSampler, RepeatedKFold, cross_validate
 
 from .data_preprocessing import EXP_DIR, RANDOM_STATE
 
@@ -71,3 +71,68 @@ def bootstrap_ci(y, pred, n=2000):
     y, pred = np.asarray(y), np.asarray(pred)
     s = pd.DataFrame([metrics(y[i], pred[i]) for i in (rng.integers(0, len(y), len(y)) for _ in range(n))])
     return s.quantile([0.025, 0.975])
+
+
+# ---------- Milestone 6 ----------
+def _skor(est, X, y, cv, n_jobs=2):
+    s = cross_validate(est, X, y, cv=cv, scoring="neg_root_mean_squared_error", return_train_score=True, n_jobs=n_jobs)
+    return {"CV RMSE": -s["test_score"].mean(), "CV RMSE std": s["test_score"].std(), "Train RMSE": -s["train_score"].mean(),
+            "Waktu latih (detik)": s["fit_time"].mean()}
+
+
+def search(buat, ruang, metode, X, y, cv, n_trial, seed=RANDOM_STATE):
+    """Jalankan Grid Search, Random Search, atau Optuna pada fold yang sama. Mengembalikan tabel semua trial."""
+    rows = []
+
+    def nilai(params):
+        r = _skor(buat(params), X, y, cv)
+        rows.append({"Trial": len(rows) + 1, **params, **r})
+        return r["CV RMSE"]
+
+    if metode.startswith("Grid"):
+        for p in ParameterGrid(ruang):
+            nilai(p)
+    elif metode.startswith("Random"):
+        for p in ParameterSampler(ruang, n_iter=n_trial, random_state=seed):
+            nilai({k: (v.item() if hasattr(v, "item") else v) for k, v in p.items()})
+    else:
+        import optuna
+        optuna.logging.set_verbosity(optuna.logging.WARNING)
+
+        def objective(trial):
+            p = {}
+            for k, (jenis, a, b) in ruang.items():
+                p[k] = trial.suggest_int(k, a, b) if jenis == "int" else trial.suggest_float(k, a, b, log=jenis == "log")
+            return nilai(p)
+        optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=seed)).optimize(objective, n_trials=n_trial)
+    return pd.DataFrame(rows)
+
+
+def best_params(trial, kolom):
+    """Parameter dari trial dengan CV RMSE terendah, dalam tipe Python biasa."""
+    b = trial.loc[trial["CV RMSE"].idxmin(), kolom]
+    out = {}
+    for k in kolom:
+        v = b[k]
+        if v is None or (isinstance(v, float) and np.isnan(v)):
+            v = None
+        elif not isinstance(v, str) and float(v).is_integer() and k not in ("alpha", "C", "epsilon", "max_features", "l2_regularization"):
+            v = int(v)
+        elif not isinstance(v, str):
+            v = float(v)
+        out[k] = v
+    return out
+
+
+# ---------- Milestone 7 ----------
+FITUR_WAJIB = ["Previous Scores", "Hours Studied"]
+
+
+def periksa_input(data, batas):
+    """Tandai input yang membuat prediksi tidak andal: fitur utama kosong atau nilai di luar rentang data latih."""
+    pesan = []
+    for _, b in data.iterrows():
+        m = [f"{k} kosong" for k in FITUR_WAJIB if pd.isna(b[k])]
+        m += [f"{k} di luar rentang {lo}-{hi}" for k, (lo, hi) in batas.items() if pd.notna(b[k]) and not lo <= b[k] <= hi]
+        pesan.append("; ".join(m) or "OK")
+    return pesan
